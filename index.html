@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Instahs — واجهة تجريبية لحفظ الوسائط التي تملكها أو لديك إذن بتنزيلها.">
+  <title>Instahs — Save your media</title>
+  <style>
+    :root{--ink:#17172b;--muted:#77788b;--pink:#ec168d;--purple:#6c35df;--line:#ececf3;--bg:#f8f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+    header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px)}
+    .brand{font-size:27px;font-weight:850;letter-spacing:-1.2px;direction:ltr}.brand span{background:linear-gradient(110deg,#f59e0b,#ec168d,#7136df);color:transparent;background-clip:text}
+    .actions{display:flex;gap:10px;align-items:center}.btn,.lang{border:1px solid var(--line);background:white;padding:10px 15px;border-radius:12px;font-weight:650;cursor:pointer;color:var(--ink)}
+    main{max-width:900px;margin:66px auto;padding:0 20px;text-align:center}.pill{display:inline-block;border:1px solid #f5c5df;background:#fff2f8;color:#b20d68;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:20px 0 12px;letter-spacing:-1.5px}.gradient{background:linear-gradient(100deg,#f39b24,#ed168d,#6b35df);background-clip:text;color:transparent}
+    .sub{font-size:17px;line-height:1.8;color:var(--muted);max-width:650px;margin:0 auto 30px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #27204b0c;max-width:720px;margin:0 auto;text-align:start}
+    .label{font-weight:750;margin:0 0 10px;display:block}.inputrow{display:flex;gap:10px}.url{min-width:0;flex:1;border:1px solid #dedee9;border-radius:13px;padding:15px;font-size:15px;outline:none;direction:ltr;text-align:left}.url:focus{border-color:#b46ae2;box-shadow:0 0 0 3px #8c48db18}
+    .primary{border:0;border-radius:13px;padding:0 24px;background:linear-gradient(110deg,#ed168d,#7136df);color:#fff;font-weight:800;font-size:15px;cursor:pointer}.hint{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.7}
+    .types{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px auto 0;max-width:720px}.type{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 8px}.ico{width:40px;height:40px;border-radius:13px;margin:0 auto 9px;display:grid;place-items:center;background:linear-gradient(135deg,#fff0f7,#f0eaff);font-size:20px}.type b{font-size:13px}.type small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+    .notice{max-width:720px;margin:22px auto 0;text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:#68697a;font-size:12px;line-height:1.8}
+    footer{margin:65px 0 25px;text-align:center;color:#9292a2;font-size:12px}#status{display:none;margin-top:14px;padding:12px;border-radius:12px;background:#fff3e8;color:#87501a;font-size:13px;line-height:1.7}
+    @media(max-width:650px){header{height:66px}.brand{font-size:23px}main{margin:45px auto}.inputrow{flex-direction:column}.primary{padding:14px}.types{grid-template-columns:repeat(2,1fr)}.type:last-child{grid-column:span 2}.panel{padding:17px}}
+  </style>
+</head>
+<body>
+<header><div class="brand">Instah<span>s</span></div><div class="actions"><button class="lang" id="lang">English</button></div></header>
+<main>
+  <div class="pill" id="pill">أداة بسيطة لحفظ الوسائط</div>
+  <h1 id="heading">احفظ محتواك <span class="gradient">بسهولة</span></h1>
+  <p class="sub" id="sub">ضع رابط المنشور أو الفيديو الذي تملكه أو لديك إذن بحفظه. واجهة Instahs مصممة لتكون سريعة وبسيطة على الموبايل والكمبيوتر.</p>
+  <section class="panel">
+    <label class="label" id="urlLabel" for="url">الصق رابط المحتوى هنا</label>
+    <div class="inputrow"><input class="url" id="url" type="url" placeholder="https://www.instagram.com/..." autocomplete="off"><button class="primary" id="go">متابعة</button></div>
+    <div id="status" role="status"></div>
+    <p class="hint" id="hint">هذه نسخة واجهة أولية؛ زر المتابعة لا ينزّل الملفات بعد. يلزم ربط خدمة خلفية ومصدر وصول مصرح به قبل إطلاق التنزيل.</p>
+  </section>
+  <section class="types" aria-label="Supported media types">
+    <div class="type"><div class="ico">▧</div><b id="t1">المنشورات</b><small id="d1">صور ومحتوى</small></div>
+    <div class="type"><div class="ico">▶</div><b id="t2">ريلز</b><small id="d2">مقاطع فيديو</small></div>
+    <div class="type"><div class="ico">◷</div><b id="t3">الستوري</b><small id="d3">قصصك الخاصة</small></div>
+    <div class="type"><div class="ico">◎</div><b id="t4">الهايلايت</b><small id="d4">قصص مميزة</small></div>
+    <div class="type"><div class="ico">▦</div><b id="t5">الألبومات</b><small id="d5">صور متعددة</small></div>
+  </section>
+  <div class="notice" id="notice">تنبيه: استخدم الموقع فقط مع المحتوى الذي تملكه أو لديك إذن صريح بحفظه. Instahs مشروع مستقل وغير تابع أو معتمد من Instagram أو Meta.</div>
+</main>
+<footer>© <span id="year"></span> Instahs. <span id="foot">مشروع مستقل.</span></footer>
+<script>
+const $=id=>document.getElementById(id);let en=false;
+$('year').textContent=new Date().getFullYear();
+$('lang').addEventListener('click',()=>{en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';
+const vals=en?{pill:'A simple media-saving tool',heading:'Save your media <span class="gradient">with ease</span>',sub:'Paste a link to content you own or are authorized to save. Instahs is designed to be fast and simple on mobile and desktop.',urlLabel:'Paste a content link',go:'Continue',hint:'This is an initial frontend preview. The button does not download files yet; a backend and an authorized content source are required before launch.',notice:'Use this service only with content you own or have explicit permission to save. Instahs is an independent project and is not affiliated with or endorsed by Instagram or Meta.',foot:'Independent project.',t:['Posts','Reels','Stories','Highlights','Albums'],d:['Photos and posts','Short videos','Your own stories','Featured stories','Multiple photos']}: {pill:'أداة بسيطة لحفظ الوسائط',heading:'احفظ محتواك <span class="gradient">بسهولة</span>',sub:'ضع رابط المنشور أو الفيديو الذي تملكه أو لديك إذن بحفظه. واجهة Instahs مصممة لتكون سريعة وبسيطة على الموبايل والكمبيوتر.',urlLabel:'الصق رابط المحتوى هنا',go:'متابعة',hint:'هذه نسخة واجهة أولية؛ زر المتابعة لا ينزّل الملفات بعد. يلزم ربط خدمة خلفية ومصدر وصول مصرح به قبل إطلاق التنزيل.',notice:'تنبيه: استخدم الموقع فقط مع المحتوى الذي تملكه أو لديك إذن صريح بحفظه. Instahs مشروع مستقل وغير تابع أو معتمد من Instagram أو Meta.',foot:'مشروع مستقل.',t:['المنشورات','ريلز','الستوري','الهايلايت','الألبومات'],d:['صور ومحتوى','مقاطع فيديو','قصصك الخاصة','قصص مميزة','صور متعددة']};
+['pill','heading','sub','urlLabel','go','hint','notice','foot'].forEach(k=>$(k).innerHTML=vals[k]);vals.t.forEach((v,i)=>$('t'+(i+1)).textContent=v);vals.d.forEach((v,i)=>$('d'+(i+1)).textContent=v);});
+$('go').addEventListener('click',()=>{const value=$('url').value.trim();$('status').style.display='block';if(!value){$('status').textContent=en?'Please paste a link first.':'من فضلك الصق الرابط أولاً.';return;}try{const u=new URL(value);if(!['instagram.com','www.instagram.com'].includes(u.hostname)){throw new Error();}$('status').textContent=en?'Link format recognized. Actual downloading will be enabled after the authorized backend is connected.':'تم التعرف على صيغة الرابط. سيتم تفعيل التنزيل الفعلي بعد ربط الخدمة الخلفية المصرح بها.';}catch(e){$('status').textContent=en?'Please enter a valid Instagram URL.':'من فضلك أدخل رابط إنستجرام صحيحًا.';}});
+</script>
+</body></html>
